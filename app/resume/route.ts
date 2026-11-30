@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(fs.readFileSync(filePath), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `inline; filename="Chandresh_Patidar_Resume_${path.basename(filePath)}"`,
+      'Content-Disposition': `inline; filename="Chandresh_Patidar_Resume${filePath.includes(`${path.sep}resumes${path.sep}`) ? `_${path.basename(filePath, ".pdf")}` : ""}.pdf"`,
     },
   });
 }
