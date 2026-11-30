@@ -1,0 +1,169 @@
+%-------------------------------------------------------------------------------
+% Chandresh Patidar - Resume
+% Generated from resumes/template.tex + resumes/resumes.json by
+% scripts/build-resumes.mjs (or the Resume dashboard pane). Edit those, not
+% the files in resumes/latex/.
+% Single column, standard fonts, real text so ATS can parse it. pdfLaTeX on Overleaf.
+%-------------------------------------------------------------------------------
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{iftex}
+% No ligatures on either engine: an ATS reading "oﬄine" as one glyph misses the keyword "offline".
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures=NoCommon,
+    SmallCapsFont=lmromancaps10-regular]
+  \setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, Ligatures=NoCommon]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  \DisableLigatures{encoding = *, family = *}
+\fi
+
+% pdfLaTeX only: map glyphs to Unicode so ATS parsers read the text. Skipped on XeTeX/Tectonic.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-1pt}}}
+\newcommand{\resumeRole}[4]{
+  \vspace{-1pt}\item
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \small\textbf{#2} \\
+    \small{#3} & \small{#4} \\
+  \end{tabular*}\vspace{-6pt}
+}
+\newcommand{\resumeProduct}[2]{
+  \item[]\vspace{-2pt}\small{\textbf{#1} \textit{-- #2}}\vspace{-4pt}
+}
+\newcommand{\resumeProject}[2]{
+  \vspace{-1pt}\item
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    \small#1 & \small#2 \\
+  \end{tabular*}\vspace{-6pt}
+}
+\newcommand{\resumeListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeListEnd}{\end{itemize}}
+\newcommand{\resumeItemsStart}{\begin{itemize}[leftmargin=0.2in, itemsep=0pt, label=\textbullet]}
+\newcommand{\resumeItemsEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \scshape Chandresh Patidar} \\ \vspace{2pt}
+  \small Full Stack Engineer, Backend $|$ Node.js, TypeScript, PostgreSQL \\ \vspace{2pt}
+  \small +91 9784205657 $|$
+  \href{mailto:patidarchandresh21@gmail.com}{patidarchandresh21@gmail.com} $|$
+  \href{https://github.com/codezuma}{github.com/codezuma} $|$
+  \href{https://linkedin.com/in/chandresh-22/}{linkedin.com/in/chandresh-22}
+\end{center}
+
+\section{Summary}
+\small{Full stack engineer with 3+ years building TypeScript backends and the apps on top of them: Salesforce and smart-lock integrations, outbox-based notifications, Postgres with pgvector, migration-gated CI/CD, and load testing before launch.}
+
+\section{Skills}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{Backend \& Data:} Node.js, Express, Bun, Hono, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE \\
+    \textbf{Integrations \& Auth:} Clerk, Salesforce (Service Cloud, Agentforce), webhooks, REST, AWS SES \\
+    \textbf{Languages:} TypeScript, JavaScript, SQL, Kotlin and Swift (native bridges), Dart (Flutter) \\
+    \textbf{Infra \& Quality:} AWS (S3, MediaConvert, CloudFront), Docker, GitHub Actions CI/CD, Sentry, k6, Jest, Vitest, PostHog \\
+    \textbf{AI:} Claude API (Vision, tool use), OpenAI (function calling, embeddings, Whisper), RAG, Salesforce Agentforce \\
+    \textbf{Frontend:} React, Next.js, React Native (Expo), Tailwind, TanStack Query, Zod
+  }}
+\end{itemize}
+\vspace{-10pt}
+
+\section{Experience}
+\resumeListStart
+
+  \resumeRole{Software Engineer}{Sep 2024 -- Present}{Kraftbase}{Remote}
+  \resumeListStart
+    \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, Prisma, Salesforce)}
+    \resumeItemsStart
+      \resumeItem{Integrated resident support with \textbf{Salesforce Service Cloud}: app requests open cases, agent replies return through \textbf{idempotent webhooks} as in-app messages and pushes, and failed syncs retry for 3 days.}
+      \resumeItem{Fixed a notification worker failing every minute in production by replacing a Prisma transaction with a \textbf{SKIP LOCKED} claim, restoring push, email and in-app alerts (\textbf{Novu}) without double sends.}
+      \resumeItem{Automated releases with \textbf{CI/CD} in \textbf{GitHub Actions}: \textbf{Prisma migrations} run first, the Docker stack redeploys, and the live build is verified by its source hash.}
+      \resumeItem{Load-tested the resident API with \textbf{k6} across real app flows on staging: \textbf{100\% success at 200 req/s} (p95 643\,ms), with the limit mapped at about 260 req/s.}
+    \resumeItemsEnd
+
+    \resumeProduct{Odem}{wellness app for meditation, breathwork \& yoga (React Native, Bun, Hono, Prisma, AWS)}
+    \resumeItemsStart
+      \resumeItem{Wrote most of the \textbf{Bun + Hono + Prisma} API behind the app and admin: 17 feature modules, 100+ test files, and CI that checks every migration on a throwaway Postgres.}
+      \resumeItem{Delivered the staff admin: switchable staff \textbf{2FA}, an \textbf{audit log} of every admin change, community moderation, and \textbf{retention} and plan conversion analytics.}
+      \resumeItem{Grounded the coach's picks with \textbf{RAG} on \textbf{pgvector}: every suggestion is re-checked against the database and disliked categories are excluded, graded by 28 automated tests.}
+      \resumeItem{Set up encrypted video delivery: \textbf{MediaConvert} transcodes S3 uploads to \textbf{HLS}, served through signed \textbf{CloudFront} URLs with Redis playback grants.}
+    \resumeItemsEnd
+
+
+    \resumeProduct{Client websites}{marketing sites for Kraftbase clients and products (Next.js, Sanity, GSAP)}
+    \resumeItemsStart
+      \resumeItem{Traced an \textbf{8.8\,s mobile LCP} on a client site to an unprioritized hero image; fixed it with fetchPriority, \textbf{AVIF} (16 KB to 10 KB) and a deferred 170\,KB analytics script.}
+    \resumeItemsEnd
+  \resumeListEnd
+
+  \resumeRole{Software Engineer}{Apr 2024 -- Aug 2024}{Ritzyware}{Remote}
+  \resumeItemsStart
+    \resumeItem{Cut page load times by \textbf{40\%} on client \textbf{React and Next.js} apps.}
+    \resumeItem{Delivered an \textbf{e-invoicing} module on government compliance APIs that validates each invoice before filing.}
+    \resumeItem{Shipped a \textbf{Flutter} app with \textbf{Firebase Cloud Messaging} push notifications.}
+  \resumeItemsEnd
+
+  \resumeRole{Frontend Engineer}{Oct 2023 -- Jan 2024}{CrunchyMedia}{Remote}
+  \resumeItemsStart
+    \resumeItem{Developed the CRM for a \textbf{WhatsApp Business API} platform, with \textbf{WebSocket} delivery that keeps two-way chats
+      live across concurrent conversations.}
+    \resumeItem{Created a front-end engine that lets businesses design their own \textbf{WhatsApp Flows} (interactive forms in chat).}
+  \resumeItemsEnd
+
+  \resumeRole{Software Engineer Intern}{Jul 2023 -- Sep 2023}{Kraftbase}{Remote}
+  \resumeItemsStart
+    \resumeItem{Implemented map-based property search for a hospitality platform on \textbf{Supabase}, with \textbf{Postgres functions}, RLS and caching.}
+  \resumeItemsEnd
+
+\resumeListEnd
+
+\section{Open Source \& Projects}
+\resumeListStart
+  \resumeProject{\textbf{Open source contributions} $|$ \emph{React, TypeScript}}{}
+  \resumeItemsStart
+    \resumeItem{\href{https://github.com/slashbase/slashbaseide/pull/122}{\textbf{Slashbase}} (1.3k stars, database IDE): added
+      table refresh to the data view. \href{https://github.com/Ryczko/FormsLab/pull/145}{\textbf{FormsLab}} (546 stars, form
+      builder): added a global progress bar. Both PRs merged.}
+  \resumeItemsEnd
+
+  \resumeProject{\textbf{RSVP, TeamShiksha} $|$ \emph{Figma, React, design system}}{2024}
+  \resumeItemsStart
+    \resumeItem{Designed the UI in \textbf{Figma} and built the matching \textbf{React} design system for an event-management app.}
+  \resumeItemsEnd
+\resumeListEnd
+
+\section{Education}
+\resumeListStart
+  \resumeProject{\textbf{GGTU} $|$ Bachelor of Science (Mathematics)}{2020 -- 2024}
+\resumeListEnd
+
+\end{document}

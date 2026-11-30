@@ -3,141 +3,257 @@
     {
       "id": "wApps",
       "section": "wrinsy",
-      "tex": "Shipped \\textbf{2 React Native apps} (residents; drivers \\& staff) and a \\textbf{Next.js ops console} from one pnpm monorepo with shared UI, API and type packages; releases versioned with Changesets, built on EAS in GitHub Actions."
+      "tex": "Led engineering on Wrinsy's three apps: a \\textbf{React Native (Expo)} resident app for locker drop-off and bag tracking, a driver app, and a \\textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \\textbf{EAS}."
+    },
+    {
+      "id": "wSupportUI",
+      "section": "wrinsy",
+      "tex": "Shipped in-app resident support: requests with photos, chat with the care team, call booking and ratings, with \\textbf{push notifications} that open the exact request, even from a cold start."
+    },
+    {
+      "id": "wDriver",
+      "section": "wrinsy",
+      "tex": "Developed the driver app's daily flow: property briefing, stop list, route progress and in-app navigation through clock-out, covered by a \\textbf{Jest} suite."
+    },
+    {
+      "id": "wExpo",
+      "section": "wrinsy",
+      "tex": "Upgraded both apps to \\textbf{Expo SDK 57 / React Native 0.86} to meet Apple's new SDK requirement, and added staging iOS and Android builds for testing before release."
     },
     {
       "id": "wLocker",
       "section": "wrinsy",
-      "tex": "Wrote a custom \\textbf{Expo native module in Swift + Kotlin} over a vendor \\textbf{Bluetooth} SDK so residents unlock smart lockers from their phone; locker secrets encrypted at rest with \\textbf{AES-256-GCM}."
+      "tex": "Wrote a custom \\textbf{Expo native module} in Kotlin and Swift bridging Ojmar's lock SDKs, so residents unlock smart lockers over \\textbf{Bluetooth}; encrypted locker secrets with \\textbf{AES-256-GCM}."
     },
     {
       "id": "wCareTag",
       "section": "wrinsy",
-      "tex": "Designed a 4-stage \\textbf{AI care-tag scanner}: \\textbf{Claude Vision} extracts label facts via forced-JSON tool use, a deterministic rules engine decides, and a confidence gate fails safe before residents see a verdict."
+      "tex": "Designed an AI care-tag scanner: \\textbf{Claude Vision} reads a garment label into structured JSON, then a deterministic \\textbf{rules engine} and confidence gate decide whether it is safe to wash."
+    },
+    {
+      "id": "wSupport",
+      "section": "wrinsy",
+      "tex": "Integrated resident support with \\textbf{Salesforce Service Cloud}: app requests open cases, agent replies return through \\textbf{idempotent webhooks} as in-app messages and pushes, and failed syncs retry for 3 days."
     },
     {
       "id": "wAgent",
       "section": "wrinsy",
-      "tex": "Cut up to \\textbf{60\\,s of queueing delay} from every \\textbf{Salesforce Agentforce} chat reply by replacing cron dispatch with synchronous, per-session serialized calls; also integrated Salesforce CRM, e-paper labels and OSRM routing."
+      "tex": "Cut up to \\textbf{60\\,s} of delay from every in-app AI reply (\\textbf{Salesforce Agentforce}) by replacing a cron queue with a direct call."
+    },
+    {
+      "id": "wOutbox",
+      "section": "wrinsy",
+      "tex": "Fixed a notification worker failing every minute in production by replacing a Prisma transaction with a \\textbf{SKIP LOCKED} claim, restoring push, email and in-app alerts (\\textbf{Novu}) without double sends."
+    },
+    {
+      "id": "wDeploy",
+      "section": "wrinsy",
+      "tex": "Automated releases with \\textbf{CI/CD} in \\textbf{GitHub Actions}: \\textbf{Prisma migrations} run first, the Docker stack redeploys, and the live build is verified by its source hash."
+    },
+    {
+      "id": "wLoad",
+      "section": "wrinsy",
+      "tex": "Load-tested the resident API with \\textbf{k6} across real app flows on staging: \\textbf{100\\% success at 200 req/s} (p95 643\\,ms), with the limit mapped at about 260 req/s."
+    },
+    {
+      "id": "wEsl",
+      "section": "wrinsy",
+      "tex": "Created property onboarding: ops add units and lockers in the dashboard, \\textbf{e-paper labels} show unit details, drivers get \\textbf{OSRM}-optimized routes, and records sync to \\textbf{Salesforce}."
     },
     {
       "id": "oApp",
       "section": "odem",
-      "tex": "Built the \\textbf{Expo} app end to end: personalized onboarding, programs, \\textbf{offline downloads}, \\textbf{Agora} live classes, \\textbf{7 languages with full RTL} (Arabic) and PostHog product analytics."
+      "tex": "Shipped the Odem \\textbf{Expo} app: personalized onboarding, guided programs with offline downloads, \\textbf{Agora} live classes, and \\textbf{7 languages} including right-to-left Arabic."
     },
     {
       "id": "oCoach",
       "section": "odem",
-      "tex": "Built an \\textbf{AI wellness coach} on \\textbf{GPT-4o-mini}: a regex intent router picks the tool strategy, then up to 3 rounds of \\textbf{function calling} across 5 catalog tools stream to the app over \\textbf{SSE}, with Whisper voice input and a prompt-injection guard."
+      "tex": "Developed an AI wellness coach on \\textbf{OpenAI function calling}: members ask by text or voice (Whisper), and the coach searches the real catalog and streams sessions back over \\textbf{SSE}."
     },
     {
       "id": "oRag",
       "section": "odem",
-      "tex": "Built \\textbf{RAG} on \\textbf{pgvector} (text-embedding-3-small, HNSW cosine index) with a plain-query fallback when embeddings are missing; every suggested ID is re-verified in the database, so invented or unpublished content never reaches users."
-    },
-    {
-      "id": "oMemory",
-      "section": "odem",
-      "tex": "Added \\textbf{long-term memory}: stated preferences and dislikes become durable exclusions, chats past 10 messages are summarized, and onboarding, mood and streak personalize replies; graded by 28 mocked tests plus live OpenAI scorecards."
+      "tex": "Grounded the coach's picks with \\textbf{RAG} on \\textbf{pgvector}: every suggestion is re-checked against the database and disliked categories are excluded, graded by 28 automated tests."
     },
     {
       "id": "oVideo",
       "section": "odem",
-      "tex": "Built \\textbf{encrypted HLS} delivery (S3 $\\rightarrow$ MediaConvert $\\rightarrow$ CloudFront signed URLs), with \\textbf{Redis} playback grants that keep progress heartbeats off the database."
+      "tex": "Set up encrypted video delivery: \\textbf{MediaConvert} transcodes S3 uploads to \\textbf{HLS}, served through signed \\textbf{CloudFront} URLs with Redis playback grants."
+    },
+    {
+      "id": "oAdmin",
+      "section": "odem",
+      "tex": "Delivered the staff admin: switchable staff \\textbf{2FA}, an \\textbf{audit log} of every admin change, community moderation, and \\textbf{retention} and plan conversion analytics."
+    },
+    {
+      "id": "oApi",
+      "section": "odem",
+      "tex": "Wrote most of the \\textbf{Bun + Hono + Prisma} API behind the app and admin: 17 feature modules, 100+ test files, and CI that checks every migration on a throwaway Postgres."
+    },
+    {
+      "id": "webBuild",
+      "section": "web",
+      "tex": "Built \\textbf{6 marketing sites} in \\textbf{Next.js} from Figma (Wrinsy, Odem, PrimaSolv, Simora, Clandestine, Fractal Labs), adding \\textbf{Sanity CMS} and GSAP or Motion animation where needed."
+    },
+    {
+      "id": "webPerf",
+      "section": "web",
+      "tex": "Traced an \\textbf{8.8\\,s mobile LCP} on a client site to an unprioritized hero image; fixed it with fetchPriority, \\textbf{AVIF} (16 KB to 10 KB) and a deferred 170\\,KB analytics script."
+    },
+    {
+      "id": "pFront",
+      "section": "practaluma",
+      "tex": "Joined as \\textbf{founding engineer} and built the clinician web app from zero in \\textbf{Next.js} on a custom \\textbf{design system}."
+    },
+    {
+      "id": "pCal",
+      "section": "practaluma",
+      "tex": "Shipped a \\textbf{drag-and-drop calendar}: reschedule a session in one drag, manage every booking from one panel."
+    },
+    {
+      "id": "pLive",
+      "section": "practaluma",
+      "tex": "Brought \\textbf{live transcription} into therapy sessions, streaming in real time beside the AI-drafted note."
+    },
+    {
+      "id": "pRoles",
+      "section": "practaluma",
+      "tex": "Implemented \\textbf{multi-role login} with \\textbf{Clerk}: admins, practitioners and clients each see only what their role allows."
     }
   ],
   "skills": [
     {
       "id": "lang",
-      "tex": "\\textbf{Languages:} TypeScript, JavaScript, SQL, Dart, Swift/Kotlin (Expo native modules)"
+      "tex": "\\textbf{Languages:} TypeScript, JavaScript, SQL, Kotlin and Swift (native bridges), Dart (Flutter)"
     },
     {
       "id": "mobile",
-      "tex": "\\textbf{Mobile \\& Web:} React Native (Expo, EAS), Next.js, React, Flutter, Tailwind, TanStack Query/Table, Reanimated"
+      "tex": "\\textbf{Mobile:} React Native (Expo, Expo Router, EAS, native modules), NativeWind, Reanimated, Bluetooth/BLE, push (Novu, FCM)"
+    },
+    {
+      "id": "web",
+      "tex": "\\textbf{Frontend:} React, Next.js (App Router), Tailwind, shadcn/ui, Radix UI, TanStack Query, React Hook Form, Zod, TipTap, GSAP"
+    },
+    {
+      "id": "design",
+      "tex": "\\textbf{Design \\& UX:} Figma, design systems, responsive UI, animation (GSAP, Motion), Core Web Vitals, Sanity CMS"
     },
     {
       "id": "backend",
-      "tex": "\\textbf{Backend \\& Data:} Node.js, Bun, Hono, Express, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, Supabase"
+      "tex": "\\textbf{Backend \\& Data:} Node.js, Express, Bun, Hono, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE"
+    },
+    {
+      "id": "backendAuth",
+      "tex": "\\textbf{Integrations \\& Auth:} Clerk, Salesforce (Service Cloud, Agentforce), webhooks, REST, AWS SES"
     },
     {
       "id": "ai",
-      "tex": "\\textbf{AI \\& Infra:} Claude API (Vision, tool use), OpenAI (tool calling, embeddings, Whisper), RAG, AWS (S3, MediaConvert, CloudFront, SQS), Docker, GitHub Actions, Sentry, PostHog, Playwright"
+      "tex": "\\textbf{AI:} Claude API (Vision, tool use), OpenAI (function calling, embeddings, Whisper), RAG, Salesforce Agentforce"
+    },
+    {
+      "id": "infra",
+      "tex": "\\textbf{Infra \\& Quality:} AWS (S3, MediaConvert, CloudFront), Docker, GitHub Actions CI/CD, Sentry, k6, Jest, Vitest, PostHog"
+    },
+    {
+      "id": "webShort",
+      "tex": "\\textbf{Frontend:} React, Next.js, React Native (Expo), Tailwind, TanStack Query, Zod"
     }
   ],
   "versions": [
     {
+      "id": "frontend",
+      "name": "Frontend & Mobile",
+      "headline": "Frontend \\& Mobile Engineer $|$ React Native, Next.js, TypeScript",
+      "summary": "Frontend and mobile engineer with 3+ years shipping React Native (Expo) and Next.js apps to iOS, Android and the web. Founding engineer on PractaLuma's web app; writes native modules when a library falls short and builds the APIs behind them.",
+      "skills": [
+        "web",
+        "mobile",
+        "design",
+        "lang",
+        "backend",
+        "infra"
+      ],
+      "wrinsy": [
+        "wApps",
+        "wLocker",
+        "wSupportUI",
+        "wExpo"
+      ],
+      "odem": [
+        "oApp",
+        "oCoach"
+      ],
+      "web": [
+        "webBuild",
+        "webPerf"
+      ],
+      "practaluma": [
+        "pFront",
+        "pCal",
+        "pLive",
+        "pRoles"
+      ]
+    },
+    {
       "id": "product",
       "name": "Product",
-      "headline": "Product Engineer",
-      "summary": "Product engineer with 3+ years shipping mobile and web products end to end, from Figma and data model to App Store release. I own features across React Native, Next.js and TypeScript backends, including production AI built on Claude and OpenAI.",
+      "headline": "Product Engineer $|$ Mobile, Web and AI",
+      "summary": "Product engineer with 3+ years taking apps from Figma to App Store release. Founding engineer on PractaLuma, led engineering on Wrinsy and core engineer on Odem at Kraftbase, shipping production AI on Claude and OpenAI.",
       "skills": [
         "lang",
+        "web",
         "mobile",
         "backend",
-        "ai"
+        "ai",
+        "infra"
       ],
       "wrinsy": [
         "wApps",
         "wCareTag",
-        "wLocker",
+        "wSupport",
         "wAgent"
       ],
       "odem": [
         "oApp",
         "oCoach",
+        "oRag"
+      ],
+      "web": [
+        "webBuild"
+      ],
+      "practaluma": [
+        "pFront",
+        "pCal",
+        "pLive"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Full Stack / Backend",
+      "headline": "Full Stack Engineer, Backend $|$ Node.js, TypeScript, PostgreSQL",
+      "summary": "Full stack engineer with 3+ years building TypeScript backends and the apps on top of them: Salesforce and smart-lock integrations, outbox-based notifications, Postgres with pgvector, migration-gated CI/CD, and load testing before launch.",
+      "skills": [
+        "backend",
+        "backendAuth",
+        "lang",
+        "infra",
+        "ai",
+        "webShort"
+      ],
+      "wrinsy": [
+        "wSupport",
+        "wOutbox",
+        "wDeploy",
+        "wLoad"
+      ],
+      "odem": [
+        "oApi",
+        "oAdmin",
         "oRag",
-        "oMemory",
         "oVideo"
-      ]
-    },
-    {
-      "id": "mobile",
-      "name": "Mobile",
-      "headline": "Mobile Engineer, React Native",
-      "summary": "Mobile engineer with 3+ years shipping React Native (Expo) and Flutter apps to iOS and Android, including custom Swift/Kotlin native modules, offline playback, live video and full RTL localization, backed by the TypeScript APIs I build.",
-      "skills": [
-        "mobile",
-        "lang",
-        "backend",
-        "ai"
       ],
-      "wrinsy": [
-        "wApps",
-        "wLocker",
-        "wCareTag",
-        "wAgent"
-      ],
-      "odem": [
-        "oApp",
-        "oVideo",
-        "oCoach",
-        "oRag",
-        "oMemory"
-      ]
-    },
-    {
-      "id": "ai",
-      "name": "AI",
-      "headline": "Full-Stack Engineer, AI Products",
-      "summary": "Full-stack engineer with 3+ years building AI product features in production: LLM agents with tool calling, RAG over pgvector, Claude Vision pipelines and streaming chat, shipped inside React Native and Next.js apps on TypeScript backends.",
-      "skills": [
-        "lang",
-        "backend",
-        "mobile",
-        "ai"
-      ],
-      "wrinsy": [
-        "wCareTag",
-        "wAgent",
-        "wApps",
-        "wLocker"
-      ],
-      "odem": [
-        "oCoach",
-        "oRag",
-        "oMemory",
-        "oVideo",
-        "oApp"
+      "web": [
+        "webPerf"
       ]
     }
   ]

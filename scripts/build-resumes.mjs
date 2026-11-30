@@ -36,6 +36,19 @@ export function buildTex(version) {
     .replace('<<SKILLS>>', () => skills)
     .replace('<<WRINSY>>', () => bullets(version.wrinsy))
     .replace('<<ODEM>>', () => bullets(version.odem))
+    // The PractaLuma block is optional: a version without `practaluma` bullets drops the whole product.
+    .replace('<<PRACTALUMA_BLOCK>>', () =>
+      version.practaluma?.length
+        ? [
+            '    \\resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, Tailwind, Radix UI, Clerk, Zod, TipTap)}',
+            '    \\resumeItemsStart',
+            bullets(version.practaluma),
+            '    \\resumeItemsEnd',
+            '',
+          ].join('\n')
+        : '',
+    )
+    .replace('<<WEB>>', () => bullets(version.web ?? []))
 }
 
 const wanted = process.argv.slice(2)

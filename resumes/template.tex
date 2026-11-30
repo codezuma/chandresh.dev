@@ -14,11 +14,26 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{iftex}
+% No ligatures on either engine: an ATS reading "oﬄine" as one glyph misses the keyword "offline".
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures=NoCommon,
+    SmallCapsFont=lmromancaps10-regular]
+  \setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, Ligatures=NoCommon]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  \DisableLigatures{encoding = *, family = *}
+\fi
 
-\input{glyphtounicode}
-\pdfgentounicode=1
+% pdfLaTeX only: map glyphs to Unicode so ATS parsers read the text. Skipped on XeTeX/Tectonic.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \pagestyle{empty}
 \raggedbottom
@@ -33,10 +48,10 @@
 
 \titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
 
-\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-1pt}}}
 \newcommand{\resumeRole}[4]{
   \vspace{-1pt}\item
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
     \textbf{#1} & \small\textbf{#2} \\
     \small{#3} & \small{#4} \\
   \end{tabular*}\vspace{-6pt}
@@ -46,7 +61,7 @@
 }
 \newcommand{\resumeProject}[2]{
   \vspace{-1pt}\item
-  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
     \small#1 & \small#2 \\
   \end{tabular*}\vspace{-6pt}
 }
@@ -75,14 +90,14 @@
 <<SKILLS>>
   }}
 \end{itemize}
-\vspace{-14pt}
+\vspace{-10pt}
 
 \section{Experience}
 \resumeListStart
 
-  \resumeRole{Software Engineer}{Sept 2024 -- Present}{Kraftbase}{Remote}
+  \resumeRole{Software Engineer}{Sep 2024 -- Present}{Kraftbase}{Remote}
   \resumeListStart
-    \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, PostgreSQL)}
+    \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, Prisma, Salesforce)}
     \resumeItemsStart
 <<WRINSY>>
     \resumeItemsEnd
@@ -91,49 +106,53 @@
     \resumeItemsStart
 <<ODEM>>
     \resumeItemsEnd
+
+<<PRACTALUMA_BLOCK>>
+    \resumeProduct{Client websites}{marketing sites for Kraftbase clients and products (Next.js, Sanity, GSAP)}
+    \resumeItemsStart
+<<WEB>>
+    \resumeItemsEnd
   \resumeListEnd
 
   \resumeRole{Software Engineer}{Apr 2024 -- Aug 2024}{Ritzyware}{Remote}
   \resumeItemsStart
-    \resumeItem{Cut load times by \textbf{40\%} on client \textbf{React/Next.js} apps by reworking how their pages render in TypeScript.}
-    \resumeItem{Built an \textbf{e-invoicing} module on government compliance APIs that validates every invoice before it is filed,
-      and shipped a \textbf{Flutter} app with \textbf{Firebase Cloud Messaging} push.}
+    \resumeItem{Cut page load times by \textbf{40\%} on client \textbf{React and Next.js} apps.}
+    \resumeItem{Delivered an \textbf{e-invoicing} module on government compliance APIs that validates each invoice before filing.}
+    \resumeItem{Shipped a \textbf{Flutter} app with \textbf{Firebase Cloud Messaging} push notifications.}
   \resumeItemsEnd
 
   \resumeRole{Frontend Engineer}{Oct 2023 -- Jan 2024}{CrunchyMedia}{Remote}
   \resumeItemsStart
-    \resumeItem{Built the CRM for \textbf{Chati}, CrunchyMedia's \textbf{WhatsApp Business API} platform for Indian businesses, with
-      \textbf{WebSocket} delivery so two-way chats stay live across many concurrent conversations.}
-    \resumeItem{Built a front-end engine that lets businesses design and manage their own \textbf{WhatsApp Flows}
-      (interactive forms inside the chat).}
+    \resumeItem{Developed the CRM for a \textbf{WhatsApp Business API} platform, with \textbf{WebSocket} delivery that keeps two-way chats
+      live across concurrent conversations.}
+    \resumeItem{Created a front-end engine that lets businesses design their own \textbf{WhatsApp Flows} (interactive forms in chat).}
   \resumeItemsEnd
 
-  \resumeRole{Software Engineer Intern}{Jul 2023 -- Sept 2023}{Kraftbase}{Remote}
+  \resumeRole{Software Engineer Intern}{Jul 2023 -- Sep 2023}{Kraftbase}{Remote}
   \resumeItemsStart
-    \resumeItem{Built map-based property search with location filters for a hospitality platform on \textbf{Supabase}, using
-      \textbf{Postgres functions} and \textbf{row-level security} policies, plus API caching to cut repeat server load.}
+    \resumeItem{Implemented map-based property search for a hospitality platform on \textbf{Supabase}, with \textbf{Postgres functions}, RLS and caching.}
   \resumeItemsEnd
 
 \resumeListEnd
 
 \section{Open Source \& Projects}
 \resumeListStart
-  \resumeProject{\textbf{Open source contributions} $|$ \emph{React, TypeScript}}{2023}
+  \resumeProject{\textbf{Open source contributions} $|$ \emph{React, TypeScript}}{}
   \resumeItemsStart
-    \resumeItem{\href{https://github.com/slashbase/slashbaseide/pull/122}{\textbf{Slashbase}} (1.3k\,$\star$ database IDE): added
-      table refresh to the data view. \href{https://github.com/Ryczko/FormsLab/pull/145}{\textbf{FormsLab}} (546\,$\star$ form
+    \resumeItem{\href{https://github.com/slashbase/slashbaseide/pull/122}{\textbf{Slashbase}} (1.3k stars, database IDE): added
+      table refresh to the data view. \href{https://github.com/Ryczko/FormsLab/pull/145}{\textbf{FormsLab}} (546 stars, form
       builder): added a global progress bar. Both PRs merged.}
   \resumeItemsEnd
 
   \resumeProject{\textbf{RSVP, TeamShiksha} $|$ \emph{Figma, React, design system}}{2024}
   \resumeItemsStart
-    \resumeItem{Designed the UI in Figma and built the matching frontend design system for event-management software.}
+    \resumeItem{Designed the UI in \textbf{Figma} and built the matching \textbf{React} design system for an event-management app.}
   \resumeItemsEnd
 \resumeListEnd
 
 \section{Education}
 \resumeListStart
-  \resumeRole{GGTU}{2020 -- 2024}{Bachelor of Science (Mathematics)}{}
+  \resumeProject{\textbf{GGTU} $|$ Bachelor of Science (Mathematics)}{2020 -- 2024}
 \resumeListEnd
 
 \end{document}

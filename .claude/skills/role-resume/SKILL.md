@@ -23,7 +23,7 @@ The Resume dashboard pane (a Claude Code mod, `/resumes`) edits the same `resume
 2. **Read the sources.** Read `resumes/resumes.json`, `resumes/facts.md` and the shared sections of `resumes/template.tex`. Don't re-derive what `facts.md` already records.
 3. **Pull the posting's keywords.** List the must-haves, the nice-to-haves and the exact phrases the posting uses ("LLM" vs "AI", "mobile development" vs "React Native", "stakeholder management"). The resume uses the posting's wording, not a synonym, wherever the fact allows it.
 4. **Map keywords to facts.** For each keyword, find the fact in `facts.md` that proves it, or mark it as a gap. Work out the share of must-haves covered. Under 70%, say plainly that the role is a stretch, and tell the person before you continue.
-5. **Start from the closest version.** Use `product`, `mobile` or `ai`, whichever is nearest, and copy it to a new version. Its `id` is kebab-case `<company>-<role>` (for example `razorpay-frontend`), and its `name` is short (for example `Razorpay FE`).
+5. **Start from the closest version.** Use `frontend`, `product` or `backend`, whichever is nearest, and copy it to a new version. Its `id` is kebab-case `<company>-<role>` (for example `razorpay-frontend`), and its `name` is short (for example `Razorpay FE`).
 6. **Tailor the version:**
    - `headline`: the role family in the posting's words, never a job title the person didn't hold.
    - `summary`: two sentences, at most about 45 words, carrying the top 3 to 4 must-have keywords.
