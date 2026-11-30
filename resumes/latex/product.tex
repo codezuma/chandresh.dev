@@ -14,11 +14,26 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{iftex}
+% No ligatures on either engine: an ATS reading "oﬄine" as one glyph misses the keyword "offline".
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures=NoCommon,
+    SmallCapsFont=lmromancaps10-regular]
+  \setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, Ligatures=NoCommon]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  \DisableLigatures{encoding = *, family = *}
+\fi
 
-\input{glyphtounicode}
-\pdfgentounicode=1
+% pdfLaTeX only: map glyphs to Unicode so ATS parsers read the text. Skipped on XeTeX/Tectonic.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \pagestyle{empty}
 \raggedbottom
@@ -33,10 +48,10 @@
 
 \titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
 
-\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-1pt}}}
 \newcommand{\resumeRole}[4]{
   \vspace{-1pt}\item
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
     \textbf{#1} & \small\textbf{#2} \\
     \small{#3} & \small{#4} \\
   \end{tabular*}\vspace{-6pt}
@@ -46,7 +61,7 @@
 }
 \newcommand{\resumeProject}[2]{
   \vspace{-1pt}\item
-  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
     \small#1 & \small#2 \\
   \end{tabular*}\vspace{-6pt}
 }
@@ -59,7 +74,7 @@
 
 \begin{center}
   {\Huge \scshape Chandresh Patidar} \\ \vspace{2pt}
-  \small Product Engineer \\ \vspace{2pt}
+  \small Product Engineer $|$ Mobile, Web and AI \\ \vspace{2pt}
   \small +91 9784205657 $|$
   \href{mailto:patidarchandresh21@gmail.com}{patidarchandresh21@gmail.com} $|$
   \href{https://github.com/codezuma}{github.com/codezuma} $|$
@@ -67,83 +82,93 @@
 \end{center}
 
 \section{Summary}
-\small{Product engineer with 3+ years shipping mobile and web products end to end, from Figma and data model to App Store release. I own features across React Native, Next.js and TypeScript backends, including production AI built on Claude and OpenAI.}
+\small{Product engineer with 3+ years taking apps from Figma to App Store release. Founding engineer on PractaLuma, led engineering on Wrinsy and core engineer on Odem at Kraftbase, shipping production AI on Claude and OpenAI.}
 
 \section{Skills}
 \begin{itemize}[leftmargin=0in, label={}]
   \small{\item{
-    \textbf{Languages:} TypeScript, JavaScript, SQL, Dart, Swift/Kotlin (Expo native modules) \\
-    \textbf{Mobile \& Web:} React Native (Expo, EAS), Next.js, React, Flutter, Tailwind, TanStack Query/Table, Reanimated \\
-    \textbf{Backend \& Data:} Node.js, Bun, Hono, Express, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, Supabase \\
-    \textbf{AI \& Infra:} Claude API (Vision, tool use), OpenAI (tool calling, embeddings, Whisper), RAG, AWS (S3, MediaConvert, CloudFront, SQS), Docker, GitHub Actions, Sentry, PostHog, Playwright
+    \textbf{Languages:} TypeScript, JavaScript, SQL, Kotlin and Swift (native bridges), Dart (Flutter) \\
+    \textbf{Frontend:} React, Next.js (App Router), Tailwind, shadcn/ui, Radix UI, TanStack Query, React Hook Form, Zod, TipTap, GSAP \\
+    \textbf{Mobile:} React Native (Expo, Expo Router, EAS, native modules), NativeWind, Reanimated, Bluetooth/BLE, push (Novu, FCM) \\
+    \textbf{Backend \& Data:} Node.js, Express, Bun, Hono, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE \\
+    \textbf{AI:} Claude API (Vision, tool use), OpenAI (function calling, embeddings, Whisper), RAG, Salesforce Agentforce \\
+    \textbf{Infra \& Quality:} AWS (S3, MediaConvert, CloudFront), Docker, GitHub Actions CI/CD, Sentry, k6, Jest, Vitest, PostHog
   }}
 \end{itemize}
-\vspace{-14pt}
+\vspace{-10pt}
 
 \section{Experience}
 \resumeListStart
 
-  \resumeRole{Software Engineer}{Sept 2024 -- Present}{Kraftbase}{Remote}
+  \resumeRole{Software Engineer}{Sep 2024 -- Present}{Kraftbase}{Remote}
   \resumeListStart
-    \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, PostgreSQL)}
+    \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, Prisma, Salesforce)}
     \resumeItemsStart
-      \resumeItem{Shipped \textbf{2 React Native apps} (residents; drivers \& staff) and a \textbf{Next.js ops console} from one pnpm monorepo with shared UI, API and type packages; releases versioned with Changesets, built on EAS in GitHub Actions.}
-      \resumeItem{Designed a 4-stage \textbf{AI care-tag scanner}: \textbf{Claude Vision} extracts label facts via forced-JSON tool use, a deterministic rules engine decides, and a confidence gate fails safe before residents see a verdict.}
-      \resumeItem{Wrote a custom \textbf{Expo native module in Swift + Kotlin} over a vendor \textbf{Bluetooth} SDK so residents unlock smart lockers from their phone; locker secrets encrypted at rest with \textbf{AES-256-GCM}.}
-      \resumeItem{Cut up to \textbf{60\,s of queueing delay} from every \textbf{Salesforce Agentforce} chat reply by replacing cron dispatch with synchronous, per-session serialized calls; also integrated Salesforce CRM, e-paper labels and OSRM routing.}
+      \resumeItem{Led engineering on Wrinsy's three apps: a \textbf{React Native (Expo)} resident app for locker drop-off and bag tracking, a driver app, and a \textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \textbf{EAS}.}
+      \resumeItem{Designed an AI care-tag scanner: \textbf{Claude Vision} reads a garment label into structured JSON, then a deterministic \textbf{rules engine} and confidence gate decide whether it is safe to wash.}
+      \resumeItem{Integrated resident support with \textbf{Salesforce Service Cloud}: app requests open cases, agent replies return through \textbf{idempotent webhooks} as in-app messages and pushes, and failed syncs retry for 3 days.}
+      \resumeItem{Cut up to \textbf{60\,s} of delay from every in-app AI reply (\textbf{Salesforce Agentforce}) by replacing a cron queue with a direct call.}
     \resumeItemsEnd
 
     \resumeProduct{Odem}{wellness app for meditation, breathwork \& yoga (React Native, Bun, Hono, Prisma, AWS)}
     \resumeItemsStart
-      \resumeItem{Built the \textbf{Expo} app end to end: personalized onboarding, programs, \textbf{offline downloads}, \textbf{Agora} live classes, \textbf{7 languages with full RTL} (Arabic) and PostHog product analytics.}
-      \resumeItem{Built an \textbf{AI wellness coach} on \textbf{GPT-4o-mini}: a regex intent router picks the tool strategy, then up to 3 rounds of \textbf{function calling} across 5 catalog tools stream to the app over \textbf{SSE}, with Whisper voice input and a prompt-injection guard.}
-      \resumeItem{Built \textbf{RAG} on \textbf{pgvector} (text-embedding-3-small, HNSW cosine index) with a plain-query fallback when embeddings are missing; every suggested ID is re-verified in the database, so invented or unpublished content never reaches users.}
-      \resumeItem{Added \textbf{long-term memory}: stated preferences and dislikes become durable exclusions, chats past 10 messages are summarized, and onboarding, mood and streak personalize replies; graded by 28 mocked tests plus live OpenAI scorecards.}
-      \resumeItem{Built \textbf{encrypted HLS} delivery (S3 $\rightarrow$ MediaConvert $\rightarrow$ CloudFront signed URLs), with \textbf{Redis} playback grants that keep progress heartbeats off the database.}
+      \resumeItem{Shipped the Odem \textbf{Expo} app: personalized onboarding, guided programs with offline downloads, \textbf{Agora} live classes, and \textbf{7 languages} including right-to-left Arabic.}
+      \resumeItem{Developed an AI wellness coach on \textbf{OpenAI function calling}: members ask by text or voice (Whisper), and the coach searches the real catalog and streams sessions back over \textbf{SSE}.}
+      \resumeItem{Grounded the coach's picks with \textbf{RAG} on \textbf{pgvector}: every suggestion is re-checked against the database and disliked categories are excluded, graded by 28 automated tests.}
+    \resumeItemsEnd
+
+    \resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, Tailwind, Radix UI, Clerk, Zod, TipTap)}
+    \resumeItemsStart
+      \resumeItem{Joined as \textbf{founding engineer} and built the clinician web app from zero in \textbf{Next.js} on a custom \textbf{design system}.}
+      \resumeItem{Shipped a \textbf{drag-and-drop calendar}: reschedule a session in one drag, manage every booking from one panel.}
+      \resumeItem{Brought \textbf{live transcription} into therapy sessions, streaming in real time beside the AI-drafted note.}
+    \resumeItemsEnd
+
+    \resumeProduct{Client websites}{marketing sites for Kraftbase clients and products (Next.js, Sanity, GSAP)}
+    \resumeItemsStart
+      \resumeItem{Built \textbf{6 marketing sites} in \textbf{Next.js} from Figma (Wrinsy, Odem, PrimaSolv, Simora, Clandestine, Fractal Labs), adding \textbf{Sanity CMS} and GSAP or Motion animation where needed.}
     \resumeItemsEnd
   \resumeListEnd
 
   \resumeRole{Software Engineer}{Apr 2024 -- Aug 2024}{Ritzyware}{Remote}
   \resumeItemsStart
-    \resumeItem{Cut load times by \textbf{40\%} on client \textbf{React/Next.js} apps by reworking how their pages render in TypeScript.}
-    \resumeItem{Built an \textbf{e-invoicing} module on government compliance APIs that validates every invoice before it is filed,
-      and shipped a \textbf{Flutter} app with \textbf{Firebase Cloud Messaging} push.}
+    \resumeItem{Cut page load times by \textbf{40\%} on client \textbf{React and Next.js} apps.}
+    \resumeItem{Delivered an \textbf{e-invoicing} module on government compliance APIs that validates each invoice before filing.}
+    \resumeItem{Shipped a \textbf{Flutter} app with \textbf{Firebase Cloud Messaging} push notifications.}
   \resumeItemsEnd
 
   \resumeRole{Frontend Engineer}{Oct 2023 -- Jan 2024}{CrunchyMedia}{Remote}
   \resumeItemsStart
-    \resumeItem{Built the CRM for \textbf{Chati}, CrunchyMedia's \textbf{WhatsApp Business API} platform for Indian businesses, with
-      \textbf{WebSocket} delivery so two-way chats stay live across many concurrent conversations.}
-    \resumeItem{Built a front-end engine that lets businesses design and manage their own \textbf{WhatsApp Flows}
-      (interactive forms inside the chat).}
+    \resumeItem{Developed the CRM for a \textbf{WhatsApp Business API} platform, with \textbf{WebSocket} delivery that keeps two-way chats
+      live across concurrent conversations.}
+    \resumeItem{Created a front-end engine that lets businesses design their own \textbf{WhatsApp Flows} (interactive forms in chat).}
   \resumeItemsEnd
 
-  \resumeRole{Software Engineer Intern}{Jul 2023 -- Sept 2023}{Kraftbase}{Remote}
+  \resumeRole{Software Engineer Intern}{Jul 2023 -- Sep 2023}{Kraftbase}{Remote}
   \resumeItemsStart
-    \resumeItem{Built map-based property search with location filters for a hospitality platform on \textbf{Supabase}, using
-      \textbf{Postgres functions} and \textbf{row-level security} policies, plus API caching to cut repeat server load.}
+    \resumeItem{Implemented map-based property search for a hospitality platform on \textbf{Supabase}, with \textbf{Postgres functions}, RLS and caching.}
   \resumeItemsEnd
 
 \resumeListEnd
 
 \section{Open Source \& Projects}
 \resumeListStart
-  \resumeProject{\textbf{Open source contributions} $|$ \emph{React, TypeScript}}{2023}
+  \resumeProject{\textbf{Open source contributions} $|$ \emph{React, TypeScript}}{}
   \resumeItemsStart
-    \resumeItem{\href{https://github.com/slashbase/slashbaseide/pull/122}{\textbf{Slashbase}} (1.3k\,$\star$ database IDE): added
-      table refresh to the data view. \href{https://github.com/Ryczko/FormsLab/pull/145}{\textbf{FormsLab}} (546\,$\star$ form
+    \resumeItem{\href{https://github.com/slashbase/slashbaseide/pull/122}{\textbf{Slashbase}} (1.3k stars, database IDE): added
+      table refresh to the data view. \href{https://github.com/Ryczko/FormsLab/pull/145}{\textbf{FormsLab}} (546 stars, form
       builder): added a global progress bar. Both PRs merged.}
   \resumeItemsEnd
 
   \resumeProject{\textbf{RSVP, TeamShiksha} $|$ \emph{Figma, React, design system}}{2024}
   \resumeItemsStart
-    \resumeItem{Designed the UI in Figma and built the matching frontend design system for event-management software.}
+    \resumeItem{Designed the UI in \textbf{Figma} and built the matching \textbf{React} design system for an event-management app.}
   \resumeItemsEnd
 \resumeListEnd
 
 \section{Education}
 \resumeListStart
-  \resumeRole{GGTU}{2020 -- 2024}{Bachelor of Science (Mathematics)}{}
+  \resumeProject{\textbf{Govind Guru Tribal University} $|$ Bachelor of Science (Mathematics)}{2020 -- 2024}
 \resumeListEnd
 
 \end{document}

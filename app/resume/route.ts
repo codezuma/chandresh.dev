@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 // /resume serves public/resume.pdf; /resume?role=<id> serves public/resumes/<id>.pdf
-// (ids from resumes/resumes.json, e.g. product, mobile, ai) and falls back to the default.
+// (ids from resumes/resumes.json, e.g. frontend, product, backend) and falls back to the default.
 export async function GET(request: NextRequest) {
   const role = request.nextUrl.searchParams.get('role');
   const candidates = [
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(fs.readFileSync(filePath), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `inline; filename="${path.basename(filePath)}"`,
+      'Content-Disposition': `inline; filename="Chandresh_Patidar_Resume_${path.basename(filePath)}"`,
     },
   });
 }
