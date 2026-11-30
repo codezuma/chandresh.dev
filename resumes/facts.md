@@ -9,7 +9,7 @@ Last full check: 2026-11-30 (Wrinsy, Odem and client sites re-read from git; ear
 | Fact | Source |
 | --- | --- |
 | github.com/codezuma and linkedin.com/in/chandresh-22 resolve (HTTP 200) | curl, 2026-10-29 |
-| Email patidarchandresh21@gmail.com, phone +91 9784205657 | Chandresh; not tested by email or call |
+| Email patidarchandresh21@gmail.com, phone +91 9784205657 | source: Chandresh, email confirmed as his inbox 2026-11-30; phone not tested |
 
 ## Kraftbase, Software Engineer (Sept 2024 – Present)
 
