@@ -3,7 +3,7 @@
     {
       "id": "wApps",
       "section": "wrinsy",
-      "tex": "Led engineering on Wrinsy's three apps: a \\textbf{React Native (Expo)} resident app for locker drop-off and bag tracking, a driver app, and a \\textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \\textbf{EAS}."
+      "tex": "Led engineering on Wrinsy's three apps: \\textbf{iOS and Android} apps for residents (locker drop-off, bag tracking) and drivers in \\textbf{React Native (Expo)}, plus a \\textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \\textbf{EAS}."
     },
     {
       "id": "wSupportUI",
@@ -103,12 +103,12 @@
     {
       "id": "pFront",
       "section": "practaluma",
-      "tex": "Joined as \\textbf{founding engineer} and built the clinician web app from zero in \\textbf{Next.js} on a custom \\textbf{design system}."
+      "tex": "Built the clinician web app from zero as its \\textbf{first engineer}, in \\textbf{Next.js} on a custom \\textbf{design system}."
     },
     {
       "id": "pCal",
       "section": "practaluma",
-      "tex": "Shipped a \\textbf{drag-and-drop calendar}: reschedule a session in one drag, manage every booking from one panel."
+      "tex": "Built the clinician \\textbf{calendar}: \\textbf{drag-and-drop} rescheduling, click-to-move appointments and an event manager for every booking."
     },
     {
       "id": "pLive",
@@ -119,12 +119,17 @@
       "id": "pRoles",
       "section": "practaluma",
       "tex": "Implemented \\textbf{multi-role login} with \\textbf{Clerk}: admins, practitioners and clients each see only what their role allows."
+    },
+    {
+      "id": "pForms",
+      "section": "practaluma",
+      "tex": "Built the \\textbf{custom forms} engine in the \\textbf{FastAPI} backend: clinicians design reusable forms, and every edit creates a new \\textbf{version}, so each response stays tied to the exact form it answered."
     }
   ],
   "skills": [
     {
       "id": "lang",
-      "tex": "\\textbf{Languages:} TypeScript, JavaScript, SQL, Kotlin and Swift (native bridges), Dart (Flutter)"
+      "tex": "\\textbf{Languages:} TypeScript, JavaScript, Python, SQL, Kotlin and Swift (native bridges), Dart (Flutter)"
     },
     {
       "id": "mobile",
@@ -140,7 +145,7 @@
     },
     {
       "id": "backend",
-      "tex": "\\textbf{Backend \\& Data:} Node.js, Express, Bun, Hono, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE"
+      "tex": "\\textbf{Backend \\& Data:} Node.js, Express, Bun, Hono, FastAPI, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE"
     },
     {
       "id": "backendAuth",
@@ -164,7 +169,7 @@
       "id": "frontend",
       "name": "Frontend & Mobile",
       "headline": "Frontend \\& Mobile Engineer $|$ React Native, Next.js, TypeScript",
-      "summary": "Frontend and mobile engineer with 3+ years shipping React Native (Expo) and Next.js apps to iOS, Android and the web. Founding engineer on PractaLuma's web app; writes native modules when a library falls short and builds the APIs behind them.",
+      "summary": "Frontend and mobile engineer with 3+ years shipping React Native (Expo) and Next.js apps to iOS, Android and the web. Built PractaLuma's clinician web app from scratch; writes native modules when a library falls short and builds the APIs behind them.",
       "skills": [
         "web",
         "mobile",
@@ -198,7 +203,7 @@
       "id": "product",
       "name": "Product",
       "headline": "Product Engineer $|$ Mobile, Web and AI",
-      "summary": "Product engineer with 3+ years taking apps from Figma to App Store release. Founding engineer on PractaLuma, led engineering on Wrinsy and core engineer on Odem at Kraftbase, shipping production AI on Claude and OpenAI.",
+      "summary": "Product engineer with 3+ years taking apps from Figma to App Store release. At Kraftbase, led engineering on Wrinsy, was a core engineer on Odem and built PractaLuma's web app from scratch, shipping production AI on Claude and OpenAI.",
       "skills": [
         "lang",
         "web",
@@ -224,7 +229,7 @@
       "practaluma": [
         "pFront",
         "pCal",
-        "pLive"
+        "pForms"
       ]
     },
     {
@@ -252,8 +257,9 @@
         "oRag",
         "oVideo"
       ],
-      "web": [
-        "webPerf"
+      "web": [],
+      "practaluma": [
+        "pForms"
       ]
     }
   ]

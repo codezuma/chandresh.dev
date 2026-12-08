@@ -40,7 +40,7 @@ export function buildTex(version) {
     .replace('<<PRACTALUMA_BLOCK>>', () =>
       version.practaluma?.length
         ? [
-            '    \\resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, Tailwind, Radix UI, Clerk, Zod, TipTap)}',
+            '    \\resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, FastAPI, Tailwind, Radix UI, Clerk, TipTap)}',
             '    \\resumeItemsStart',
             bullets(version.practaluma),
             '    \\resumeItemsEnd',
@@ -48,7 +48,18 @@ export function buildTex(version) {
           ].join('\n')
         : '',
     )
-    .replace('<<WEB>>', () => bullets(version.web ?? []))
+    // Client websites are optional too: a version without `web` bullets drops the block.
+    .replace('<<WEB_BLOCK>>', () =>
+      version.web?.length
+        ? [
+            '    \\resumeProduct{Client websites}{marketing sites for Kraftbase clients and products (Next.js, Sanity, GSAP)}',
+            '    \\resumeItemsStart',
+            bullets(version.web),
+            '    \\resumeItemsEnd',
+            '',
+          ].join('\n')
+        : '',
+    )
 }
 
 const wanted = process.argv.slice(2)

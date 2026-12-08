@@ -82,15 +82,15 @@
 \end{center}
 
 \section{Summary}
-\small{Product engineer with 3+ years taking apps from Figma to App Store release. Founding engineer on PractaLuma, led engineering on Wrinsy and core engineer on Odem at Kraftbase, shipping production AI on Claude and OpenAI.}
+\small{Product engineer with 3+ years taking apps from Figma to App Store release. At Kraftbase, led engineering on Wrinsy, was a core engineer on Odem and built PractaLuma's web app from scratch, shipping production AI on Claude and OpenAI.}
 
 \section{Skills}
 \begin{itemize}[leftmargin=0in, label={}]
   \small{\item{
-    \textbf{Languages:} TypeScript, JavaScript, SQL, Kotlin and Swift (native bridges), Dart (Flutter) \\
+    \textbf{Languages:} TypeScript, JavaScript, Python, SQL, Kotlin and Swift (native bridges), Dart (Flutter) \\
     \textbf{Frontend:} React, Next.js (App Router), Tailwind, shadcn/ui, Radix UI, TanStack Query, React Hook Form, Zod, TipTap, GSAP \\
     \textbf{Mobile:} React Native (Expo, Expo Router, EAS, native modules), NativeWind, Reanimated, Bluetooth/BLE, push (Novu, FCM) \\
-    \textbf{Backend \& Data:} Node.js, Express, Bun, Hono, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE \\
+    \textbf{Backend \& Data:} Node.js, Express, Bun, Hono, FastAPI, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE \\
     \textbf{AI:} Claude API (Vision, tool use), OpenAI (function calling, embeddings, Whisper), RAG, Salesforce Agentforce \\
     \textbf{Infra \& Quality:} AWS (S3, MediaConvert, CloudFront), Docker, GitHub Actions CI/CD, Sentry, k6, Jest, Vitest, PostHog
   }}
@@ -104,7 +104,7 @@
   \resumeListStart
     \resumeProduct{Wrinsy}{laundry pickup \& delivery for apartment communities (React Native, Next.js, Express, Prisma, Salesforce)}
     \resumeItemsStart
-      \resumeItem{Led engineering on Wrinsy's three apps: a \textbf{React Native (Expo)} resident app for locker drop-off and bag tracking, a driver app, and a \textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \textbf{EAS}.}
+      \resumeItem{Led engineering on Wrinsy's three apps: \textbf{iOS and Android} apps for residents (locker drop-off, bag tracking) and drivers in \textbf{React Native (Expo)}, plus a \textbf{Next.js} ops dashboard, shipped from one TypeScript monorepo via \textbf{EAS}.}
       \resumeItem{Designed an AI care-tag scanner: \textbf{Claude Vision} reads a garment label into structured JSON, then a deterministic \textbf{rules engine} and confidence gate decide whether it is safe to wash.}
       \resumeItem{Integrated resident support with \textbf{Salesforce Service Cloud}: app requests open cases, agent replies return through \textbf{idempotent webhooks} as in-app messages and pushes, and failed syncs retry for 3 days.}
       \resumeItem{Cut up to \textbf{60\,s} of delay from every in-app AI reply (\textbf{Salesforce Agentforce}) by replacing a cron queue with a direct call.}
@@ -117,11 +117,11 @@
       \resumeItem{Grounded the coach's picks with \textbf{RAG} on \textbf{pgvector}: every suggestion is re-checked against the database and disliked categories are excluded, graded by 28 automated tests.}
     \resumeItemsEnd
 
-    \resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, Tailwind, Radix UI, Clerk, Zod, TipTap)}
+    \resumeProduct{PractaLuma}{AI-first EHR for mental health practices (Next.js, FastAPI, Tailwind, Radix UI, Clerk, TipTap)}
     \resumeItemsStart
-      \resumeItem{Joined as \textbf{founding engineer} and built the clinician web app from zero in \textbf{Next.js} on a custom \textbf{design system}.}
-      \resumeItem{Shipped a \textbf{drag-and-drop calendar}: reschedule a session in one drag, manage every booking from one panel.}
-      \resumeItem{Brought \textbf{live transcription} into therapy sessions, streaming in real time beside the AI-drafted note.}
+      \resumeItem{Built the clinician web app from zero as its \textbf{first engineer}, in \textbf{Next.js} on a custom \textbf{design system}.}
+      \resumeItem{Built the clinician \textbf{calendar}: \textbf{drag-and-drop} rescheduling, click-to-move appointments and an event manager for every booking.}
+      \resumeItem{Built the \textbf{custom forms} engine in the \textbf{FastAPI} backend: clinicians design reusable forms, and every edit creates a new \textbf{version}, so each response stays tied to the exact form it answered.}
     \resumeItemsEnd
 
     \resumeProduct{Client websites}{marketing sites for Kraftbase clients and products (Next.js, Sanity, GSAP)}

@@ -2,7 +2,7 @@
 
 This folder holds one LaTeX resume per target role, all built from a single data file.
 
-- `resumes.json` holds the bullet library, skill lines and versions (`frontend`, `product`, `backend`, plus any made per company). Wrinsy, Odem and client website bullets fill the `<<WRINSY>>`, `<<ODEM>>` and `<<WEB>>` slots.
+- `resumes.json` holds the bullet library, skill lines and versions (`frontend`, `product`, `backend`, plus any made per company). Wrinsy, Odem and client website bullets fill the `<<WRINSY>>`, `<<ODEM>>` and `<<WEB_BLOCK>>` slots; PractaLuma and client websites are dropped from a version that picks no bullets for them.
 - `template.tex` holds the layout and the shared sections.
 - `facts.md` lists every claim with its source.
 - `latex/<id>.tex` is generated output. Don't edit it by hand.
