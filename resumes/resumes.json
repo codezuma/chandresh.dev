@@ -145,7 +145,7 @@
     },
     {
       "id": "backend",
-      "tex": "\\textbf{Backend \\& Data:} Node.js, Express, Bun, Hono, FastAPI, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, BullMQ, WebSockets, SSE"
+      "tex": "\\textbf{Backend \\& Data:} Node.js, Express, Bun, Hono, FastAPI, Prisma, PostgreSQL + pgvector, Redis, RabbitMQ, WebSockets, SSE"
     },
     {
       "id": "backendAuth",
