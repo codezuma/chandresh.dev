@@ -81,14 +81,19 @@ Last full check: 2026-11-30 (Wrinsy, Odem and client sites re-read from git; ear
 | --- | --- |
 | Product: "The AI-first EHR for mental health": calendar and scheduling, AI Scribe that drafts notes with "the full transcript alongside for review", multi-speaker AI transcription, letters, role-based permissions ("The right access for each role"), and a patient portal for "invited clients" | practaluma.com, /features, /pricing, /security, 2026-11-30 |
 | Web app at app.practaluma.com; marketing site runs on Next.js | practaluma.com page assets, 2026-11-30 |
-| Founding engineer; built the whole web app frontend | source: Chandresh, 2026-11-30. The web app repo is not reachable from the chandresh-kraft or codezuma GitHub accounts, so authorship is not checked in git |
+| PractaLuma is a Kraftbase client; Kraftbase is the service company. Chandresh worked on it as Kraftbase staff, so don't call him its "founding engineer": say he built the web app from scratch as its first engineer | source: Chandresh, 2026-12-09 |
+| Built the whole web app frontend (web only, no mobile app) | source: Chandresh, 2026-11-30 and 2026-12-09. The web app repo is not reachable from the chandresh-kraft or codezuma GitHub accounts, so authorship is not checked in git |
+| Also worked on the FastAPI backend (`kraftbase/practaluma-backend`), so PractaLuma counts as full stack work | source: Chandresh, 2026-12-09. Not verified in git: the repo is not cloned locally and `gh` returns 404 for it. What he built in it is not yet recorded |
+| Backend feature: custom forms. Clinicians build reusable forms and collect responses; forms are versioned, so when a form is edited, earlier responses stay tied to the version they answered. He also handled the database migrations for it | source: Chandresh, 2026-12-09. Not verified in git. "reusable" is from his dictated "readable" |
+| Frontend feature: the calendar was his major frontend piece | source: Chandresh, 2026-12-09 |
 | Built a design system for the app | source: Chandresh, 2026-11-30 |
 | Built an interactive calendar: click to move appointments, an event manager, drag and drop | source: Chandresh, 2026-11-30 |
 | Added live transcription | source: Chandresh, 2026-11-30 |
 | Built multi-role login | source: Chandresh, 2026-11-30. Role names are not recorded |
-| Chrome extension (`kraftbase/practaluma-extension`, React 19, Vite, Clerk) and FastAPI backend (`kraftbase/practaluma-backend`) were written by other Kraftbase developers; no commits by Chandresh. Don't claim them | `git log --all`, 2026-11-30 |
+| Chrome extension (`kraftbase/practaluma-extension`, React 19, Vite, Clerk) was written by other Kraftbase developers; no commits by Chandresh. Don't claim it | `git log --all`, 2026-11-30 |
+| Superseded: the 2026-11-30 check also found no Chandresh commits in `practaluma-backend`; Chandresh says he worked on it (2026-12-09), so his commits may be under another git identity or were rewritten | note, 2026-12-09 |
 | Web app stack: Next.js App Router, Tailwind, Radix UI, Clerk, Zod, TipTap, Zustand, PostHog, Sentry. Roles in the app: admin, practitioner, client | app.practaluma.com JS and CSS bundles (login shell only), 2026-11-30 |
-| Still needed: the calendar and transcription libraries (not in the login bundles), user numbers, and the dates worked; the stack above is the live app today, the frontend authorship is source: Chandresh | ask Chandresh |
+| Still needed: the forms feature's scale (forms, responses, versions), the calendar and transcription libraries (not in the login bundles), user numbers, and the dates worked; the stack above is the live app today, the frontend authorship is source: Chandresh | ask Chandresh |
 | Old note, superseded: the web app's framework and libraries (for example Next.js, the calendar library, the transcription provider), and the dates worked | ask Chandresh |
 
 ## Client websites (Kraftbase)
