@@ -29,11 +29,28 @@ export function buildTex(version) {
     })
     .join(` ${LINE_BREAK}\n`)
 
+  const skillsSection = [
+    '\\section{Skills}',
+    "\\begin{itemize}[leftmargin=0in, label={}]",
+    '  \\small{\\item{',
+    skills,
+    '  }}',
+    '\\end{itemize}',
+    '\\vspace{-10pt}',
+    '',
+  ].join('\n')
+
   // Function replacements, so `$` in the LaTeX is never read as a pattern.
   return template
     .replace('<<HEADLINE>>', () => version.headline)
     .replace('<<SUMMARY>>', () => version.summary)
-    .replace('<<SKILLS>>', () => skills)
+    // `skillsAfterExperience` puts Skills below Experience, so the page leads with work.
+    .replace('<<SKILLS_TOP>>', () => (version.skillsAfterExperience ? '' : skillsSection))
+    .replace('<<SKILLS_BOTTOM>>', () => (version.skillsAfterExperience ? skillsSection : ''))
+    // `portfolio` adds chandresh.dev to the contact line.
+    .replace('<<PORTFOLIO>>', () =>
+      version.portfolio ? '  \\href{https://chandresh.dev}{chandresh.dev} $|$\n' : '',
+    )
     .replace('<<WRINSY>>', () => bullets(version.wrinsy))
     .replace('<<ODEM>>', () => bullets(version.odem))
     // The PractaLuma block is optional: a version without `practaluma` bullets drops the whole product.
